@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/db.production.php')) {
 } else {
     // Kredensial default:
     $db_host = 'localhost';
-    $db_name = 'khusyuk_db';    // Ganti sesuai database Hostinger jika tidak pakai db.production.php
-    $db_user = 'root';          // Ganti sesuai user database Hostinger
-    $db_pass = '';              // Password database
+    $db_name = 'u485378726_db_eNnZ22Hz';    // Ganti sesuai database Hostinger jika tidak pakai db.production.php
+    $db_user = 'u485378726_usr_eNnZ22Hz';          // Ganti sesuai user database Hostinger
+    $db_pass = 'd=1>O59|N';              // Password database
 }
 
 try {
@@ -30,7 +30,8 @@ try {
 }
 
 // CSRF Protection Helpers
-function generateCsrfToken() {
+function generateCsrfToken()
+{
     if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
         session_start();
     }
@@ -40,7 +41,8 @@ function generateCsrfToken() {
     return $_SESSION['csrf_token'];
 }
 
-function verifyCsrfToken($token) {
+function verifyCsrfToken($token)
+{
     if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
         session_start();
     }
@@ -48,7 +50,8 @@ function verifyCsrfToken($token) {
 }
 
 // Helper untuk mengambil semua site_settings dalam bentuk associative array
-function getSiteSettings($pdo) {
+function getSiteSettings($pdo)
+{
     try {
         $stmt = $pdo->query("SELECT setting_key, setting_value FROM site_settings");
         $settings = [];
@@ -62,9 +65,11 @@ function getSiteSettings($pdo) {
 }
 
 // Helper auto-create table fundraising_pamphlets jika belum ada
-function ensureFundraisingTable($pdo) {
+function ensureFundraisingTable($pdo)
+{
     static $checked = false;
-    if ($checked) return;
+    if ($checked)
+        return;
     try {
         $pdo->exec("CREATE TABLE IF NOT EXISTS `fundraising_pamphlets` (
             `id` int NOT NULL AUTO_INCREMENT,
