@@ -1,0 +1,16 @@
+# Local temporary test and screenshots
+/*.png
+/test_e2e.php
+/tmp_chrome_profile/
+
+# Build and deployment archives
+/*.zip
+
+# Sensitive server database credentials
+/config/db.production.php
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

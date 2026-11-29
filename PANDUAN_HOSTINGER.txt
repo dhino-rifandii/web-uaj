@@ -1,0 +1,60 @@
+========================================================================
+PANDUAN DEPLOY WEBSITE KHUSYUK ITU MUDAH (PHP VERSION) DI HOSTINGER
+========================================================================
+
+File ini disiapkan khusus agar 100% berjalan di paket Hostinger Premium 
+(Website PHP/HTML) tanpa perlu fitur Node.js.
+
+------------------------------------------------------------------------
+LANGKAH 1: BUAT DATABASE DI HOSTINGER
+------------------------------------------------------------------------
+1. Buka hPanel Hostinger (https://hpanel.hostinger.com).
+2. Masuk ke menu "Database" -> "Manajemen Database" (MySQL).
+3. Buat database baru:
+   - Nama Database : misal: khusyuk_db (akan jadi u123456789_khusyuk_db)
+   - Username      : misal: u123456789_user
+   - Password      : buat password yang aman (CATAT PASSWORD INI)
+4. Klik "Buat" (Create).
+
+------------------------------------------------------------------------
+LANGKAH 2: IMPORT DATABASE (database.sql)
+------------------------------------------------------------------------
+1. Di halaman Database tadi, klik tombol "Masuk ke phpMyAdmin" di sebelah nama database yang baru dibuat.
+2. Di phpMyAdmin, klik tab "Import" di menu bagian atas.
+3. Klik "Choose File" / "Pilih Berkas", lalu pilih file "database.sql" yang ada di folder ini.
+4. Gulir ke bawah dan klik tombol "Kirim" / "Go".
+5. Selesai! Semua tabel (artikel, setting, akun admin, pesan) sudah terpasang.
+
+------------------------------------------------------------------------
+LANGKAH 3: UPLOAD FILE KE FILE MANAGER HOSTINGER
+------------------------------------------------------------------------
+1. Di hPanel Hostinger, masuk ke menu "Website" -> pilih website kamu -> klik "File Manager".
+2. Buka folder "public_html".
+3. Upload seluruh isi folder ini (atau upload file khusyuk-php-hostinger.zip lalu ekstrak langsung di dalam public_html).
+   Pastikan file "index.php" berada tepat di dalam folder public_html.
+
+------------------------------------------------------------------------
+LANGKAH 4: HUBUNGKAN DATABASE DI FILE config/db.php
+------------------------------------------------------------------------
+1. Masih di File Manager Hostinger, buka folder "config", lalu edit file "db.php".
+2. Sesuaikan 4 baris data berikut dengan database yang kamu buat di Langkah 1:
+
+   $db_host = 'localhost';
+   $db_name = 'u123456789_khusyuk_db';  // Ganti dengan nama database Hostinger kamu
+   $db_user = 'u123456789_user';        // Ganti dengan username database Hostinger kamu
+   $db_pass = 'PasswordKamu123';        // Ganti dengan password database kamu
+
+3. Klik "Simpan" (Save & Close).
+
+------------------------------------------------------------------------
+SELESAI! WEBSITE SIAP DIGUNAKAN
+------------------------------------------------------------------------
+- Halaman Depan Website : Buka domain kamu (contoh: https://namadomain.com)
+- Halaman Blog / Artikel: https://namadomain.com/blog.php
+- Portal Admin CMS      : https://namadomain.com/admin/login.php
+
+AKUN DEFAULT ADMIN:
+- Username : admin
+- Password : admin123
+(Password bisa kamu ganti kapan saja di database atau dashboard).
+========================================================================
