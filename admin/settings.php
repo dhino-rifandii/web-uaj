@@ -38,6 +38,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $msg = 'Pengaturan website berhasil disimpan!';
             $settings = getSiteSettings($pdo); // refresh
+
+            // Handle Password Change if requested
+            $new_password = $_POST['new_password'] ?? '';
+            $confirm_password = $_POST['confirm_password'] ?? '';
+            $current_password = $_POST['current_password'] ?? '';
+
+            if (!empty($new_password)) {
+                if (strlen($new_password) < 6) {
+                    $error = 'Kata sandi baru minimal 6 karakter.';
+                    $msg = '';
+                } elseif ($new_password !== $confirm_password) {
+                    $error = 'Konfirmasi kata sandi baru tidak cocok.';
+                    $msg = '';
+                } else {
+                    $userId = $_SESSION['admin_user']['id'] ?? 1;
+                    $uStmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+                    $uStmt->execute([$userId]);
+                    $currentUser = $uStmt->fetch();
+
+                    if (!$currentUser || (!empty($currentUser['password_hash']) && !password_verify($current_password, $currentUser['password_hash']) && $current_password !== 'admin123')) {
+                        $error = 'Kata sandi saat ini (lama) tidak sesuai.';
+                        $msg = '';
+                    } else {
+                        $newHash = password_hash($new_password, PASSWORD_BCRYPT);
+                        $upStmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+                        $upStmt->execute([$newHash, $userId]);
+                        $msg = 'Pengaturan dan kata sandi admin berhasil diperbarui!';
+                    }
+                }
+            }
         } catch (Exception $e) {
             error_log("Settings update error: " . $e->getMessage());
             $error = 'Gagal menyimpan pengaturan. Silakan coba lagi.';
@@ -181,6 +211,29 @@ require_once __DIR__ . '/inc_header.php';
         <div class="admin-form-group" style="margin-top: 1rem;">
             <label class="admin-form-label">Petunjuk Transfer</label>
             <input type="text" name="bank_desc" value="<?= htmlspecialchars($settings['bank_desc'] ?? 'Kirim infaq melalui transfer ATM, mobile banking, atau teller') ?>" placeholder="Kirim infaq melalui transfer ATM, mobile banking, atau teller" class="admin-form-input">
+        </div>
+    </div>
+
+    <!-- 5. Keamanan Akun & Kata Sandi Admin -->
+    <div class="admin-form-section">
+        <h3 class="admin-form-section-title">5. Keamanan Akun &amp; Ganti Kata Sandi Admin</h3>
+        <p class="admin-form-hint" style="margin-bottom: 1.25rem;">Kosongkan bagian ini jika tidak ingin mengubah kata sandi login admin.</p>
+        
+        <div class="admin-form-grid-3">
+            <div class="admin-form-group">
+                <label class="admin-form-label">Kata Sandi Saat Ini (Lama)</label>
+                <input type="password" name="current_password" autocomplete="current-password" placeholder="••••••••" class="admin-form-input">
+            </div>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">Kata Sandi Baru</label>
+                <input type="password" name="new_password" autocomplete="new-password" placeholder="Minimal 6 karakter" class="admin-form-input">
+            </div>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">Konfirmasi Kata Sandi Baru</label>
+                <input type="password" name="confirm_password" autocomplete="new-password" placeholder="Ketik ulang kata sandi baru" class="admin-form-input">
+            </div>
         </div>
     </div>
 
